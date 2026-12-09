@@ -1,12 +1,12 @@
-/* Дизайн v2: коралловый hero, лаймовые акценты, скруглённые карточки. */
+/* Белый и графитовый: розовый используется только в акцентных деталях. */
 :root {
-  --red: #ef4a37;
-  --red-deep: #e23a28;
-  --lime: #d4f966;
-  --lime-line: #b8f03c;
-  --card: #f4f5f7;
-  --text: #1f2024;
-  --muted: #3c3d42;
+  --accent: #e6007f;
+  --accent-deep: #c00068;
+  --hero: #252528;
+  --surface: #fff;
+  --card: #f7f7f7;
+  --text: #252528;
+  --muted: #404044;
   --radius: 40px;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
@@ -22,9 +22,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background:
-    radial-gradient(900px 500px at 50% 720px, rgba(239, 74, 55, .07), transparent 70%),
-    #fff;
+  background: var(--surface);
 }
 
 .page {
@@ -45,23 +43,8 @@ h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
   min-height: 460px;
   padding: 56px 0 56px 60px;
   border-radius: var(--radius);
-  background: var(--red);
+  background: var(--hero);
   color: #fff;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: 40px;
-  border-radius: 16px;
-  background: #fff;
-  color: var(--red);
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: .02em;
 }
 
 .hero h1 {
@@ -83,7 +66,8 @@ h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
   display: inline;
   padding: 4px 14px;
   border-radius: 12px;
-  background: var(--lime);
+  background: var(--surface);
+  box-shadow: inset 0 -2px var(--accent);
   color: var(--text);
   font-weight: 900;
   -webkit-box-decoration-break: clone;
@@ -106,14 +90,14 @@ h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
   object-position: 30% 50%;
   border-radius: 28px;
   transform: rotate(-8deg);
-  box-shadow: 0 24px 48px rgba(80, 10, 0, .28);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, .28);
 }
 
 .tri {
   position: absolute;
   z-index: 1;
   fill: none;
-  stroke: var(--lime-line);
+  stroke: var(--accent);
   stroke-width: 9;
   stroke-linejoin: round;
 }
@@ -136,7 +120,7 @@ h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
   scroll-margin-top: 16px;
 }
 
-.project:target { box-shadow: 0 0 0 4px var(--lime); }
+.project:target { box-shadow: 0 0 0 4px var(--accent); }
 
 .project::after {
   /* иконка-стрелка в углу карточки */
@@ -146,7 +130,7 @@ h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
   right: 40px;
   width: 30px;
   height: 30px;
-  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 L28 27 L16 20 L4 27 Z' fill='none' stroke='%23ef4a37' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 L28 27 L16 20 L4 27 Z' fill='none' stroke='%23c00068' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .project h3 {
@@ -162,15 +146,15 @@ h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
 .project b { color: var(--text); font-weight: 700; }
 
 a {
-  color: var(--red-deep);
+  color: var(--accent-deep);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(226, 58, 40, .35);
+  text-decoration-color: rgba(192, 0, 104, .35);
   transition: text-decoration-color .15s;
 }
 a:hover { text-decoration-color: currentColor; }
-a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 
 ul {
   margin: 6px 0 0;
@@ -187,7 +171,7 @@ li::before {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--red);
+  background: var(--accent);
 }
 
 /* ---------- адаптив ---------- */
@@ -204,7 +188,6 @@ li::before {
     border-radius: 32px;
     overflow: hidden;
   }
-  .badge { width: 48px; height: 48px; margin-bottom: 28px; font-size: 19px; border-radius: 14px; }
   .pill { white-space: normal; }
   .hero__media { margin: 8px -24px 0; height: 240px; }
   .hero__media img { inset: 36px 36px 44px 36px; width: calc(100% - 72px); height: calc(100% - 80px); transform: rotate(-5deg); border-radius: 22px; }
